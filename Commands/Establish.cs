@@ -20,6 +20,7 @@ public class Establish
         }
 
         Connection();
+        System.Console.WriteLine($"Loaded configuration from {_agentYamlFile}.");
         return 0;
     }
 

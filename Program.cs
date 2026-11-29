@@ -1,4 +1,4 @@
-﻿// Main entry point for managing all commands 
+// Main entry point for managing all commands 
 using cvc.init;
 using cvc.establish;
 using cvc.snapshots;
@@ -10,6 +10,7 @@ public class Program
     public static int Main(string[] args)
     {
         var command = args.Length == 0 ? "help" : args[0];
+        var rest = args.Skip(1).ToArray();
         switch (command)
         {
             case "help":
@@ -21,18 +22,19 @@ public class Program
                 Init.Initialize(); // This function creates initialzes cvc in the current working directory
                 return 0;
             case "establish":
-                System.Console.WriteLine("cvc currently establishing a connection to your LLM model");
                 return Establish.Run();
             case "save":
-                var message = string.Join(" ", args.Skip(1));
-                if (string.IsNullOrWhiteSpace(message))
-                {
-                    System.Console.WriteLine("Usage: cvc save <message>");
-                    return 1;
-                }
-                return Snapshots.Save(message);
+                return Snapshots.Save(string.Join(" ", rest));
             case "log":
-                return Snapshots.Log();
+                return Snapshots.Log(rest);
+            case "branch":
+                return Snapshots.Branch(rest);
+            case "checkout":
+                return Snapshots.Checkout(rest);
+            case "compare":
+                return Snapshots.Compare(rest);
+            case "combine":
+                return Snapshots.Combine(rest);
             default:
                 System.Console.WriteLine($"cvc <<{command}>> is either under construction or donot supported");
                 return 1;
